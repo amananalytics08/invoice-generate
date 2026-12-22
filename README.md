@@ -36,6 +36,14 @@ python "invoice generate.py"
 
 Or double-click `run_invoice.bat` on Windows.
 
+## Screenshots
+
+### Create Invoice
+![Create Invoice](screenshots/create-invoice.png)
+
+### Manage Customers
+![Manage Customers](screenshots/manage-customers.png)
+
 ## Project Files
 
 | File | Purpose |
