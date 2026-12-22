@@ -167,13 +167,17 @@ def save_invoice(number, phone, name, items, discount_percent, filename):
         ])
 
 
+def load_invoices():
+    """Read saved invoice rows (excluding header) from invoices.csv."""
+    if not os.path.exists(INVOICE_FILE):
+        return []
+    with open(INVOICE_FILE, newline="", encoding="utf-8") as f:
+        return [r for r in csv.reader(f) if r and r != INVOICE_HEADERS]
+
+
 def view_invoices():
     """Print saved invoice records from invoices.csv."""
-    if not os.path.exists(INVOICE_FILE):
-        print("No invoices yet.")
-        return
-    with open(INVOICE_FILE, newline="", encoding="utf-8") as f:
-        rows = [r for r in csv.reader(f) if r and r != INVOICE_HEADERS]
+    rows = load_invoices()
     if not rows:
         print("No invoices yet.")
         return
